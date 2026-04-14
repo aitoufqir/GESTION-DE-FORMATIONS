@@ -1,49 +1,49 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight reveal-down">
+        <h2 class="font-semibold text-xl text-white leading-tight reveal-down">
             Contact
         </h2>
     </x-slot>
 
-    <div class="py-8">
+    <div class="py-8 pro-surface">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg reveal-up">
+            <div class="luxe-panel overflow-hidden sm:rounded-2xl reveal-up">
                 <div class="p-6 space-y-1">
                     <form id="contact-form" method="POST" action="{{ route('contact.submit', ['locale' => app()->getLocale()]) }}">
                         @csrf
 
                         <div class="mb-4">
-                            <label class="block mb-1">Nom complet</label>
-                            <input class="w-full border rounded px-3 py-2 input-anim" name="full_name" required>
+                            <label class="block mb-1 text-rose-100">Nom complet</label>
+                            <input class="w-full rounded-xl px-3 py-2 input-anim luxe-input" name="full_name" required>
                         </div>
 
                         <div class="mb-4">
-                            <label class="block mb-1">Email</label>
-                            <input type="email" class="w-full border rounded px-3 py-2 input-anim" name="email" required>
+                            <label class="block mb-1 text-rose-100">Email</label>
+                            <input type="email" class="w-full rounded-xl px-3 py-2 input-anim luxe-input" name="email" required>
                         </div>
 
                         <div class="mb-4">
-                            <label class="block mb-1">Téléphone</label>
-                            <input class="w-full border rounded px-3 py-2 input-anim" name="phone">
+                            <label class="block mb-1 text-rose-100">Téléphone</label>
+                            <input class="w-full rounded-xl px-3 py-2 input-anim luxe-input" name="phone">
                         </div>
 
                         <div class="mb-4">
-                            <label class="block mb-1">Sujet</label>
-                            <input class="w-full border rounded px-3 py-2 input-anim" name="subject" required>
+                            <label class="block mb-1 text-rose-100">Sujet</label>
+                            <input class="w-full rounded-xl px-3 py-2 input-anim luxe-input" name="subject" required>
                         </div>
 
                         <div class="mb-4">
-                            <label class="block mb-1">Message</label>
-                            <textarea class="w-full border rounded px-3 py-2 input-anim" name="message" rows="4" required></textarea>
+                            <label class="block mb-1 text-rose-100">Message</label>
+                            <textarea class="w-full rounded-xl px-3 py-2 input-anim luxe-input" name="message" rows="4" required></textarea>
                         </div>
 
-                        <button class="px-4 py-2 bg-indigo-600 text-white rounded btn-glow hover-lift" type="submit">
+                        <button class="px-4 py-2 rounded-xl action-add btn-glow hover-lift" type="submit">
                             Envoyer
                         </button>
                     </form>
 
-                    <div id="contact-success" class="mt-4 hidden p-3 bg-green-100 text-green-800 rounded"></div>
-                    <div id="contact-error" class="mt-4 hidden p-3 bg-red-100 text-red-800 rounded"></div>
+                    <div id="contact-success" class="mt-4 hidden p-3 rounded-xl border border-emerald-300/20 bg-emerald-500/10 text-emerald-100"></div>
+                    <div id="contact-error" class="mt-4 hidden p-3 rounded-xl border border-red-300/20 bg-red-500/10 text-red-100"></div>
                 </div>
             </div>
         </div>

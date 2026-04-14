@@ -17,13 +17,13 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-slate-50 text-slate-900 no-animations">
-        <div class="min-h-screen bg-slate-50 page-fade">
+    <body class="font-sans antialiased luxe-surface text-slate-100">
+        <div class="min-h-screen luxe-surface page-fade">
             @include('layouts.navigation')
 
             <!-- Page Heading -->
             @if (isset($header))
-                <header class="bg-white shadow reveal-down">
+                <header class="border-b border-rose-300/20 bg-slate-950/70 shadow reveal-down backdrop-blur">
                     <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>

@@ -6,12 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\Announcement;
 use App\Models\Post;
 use App\Models\Training;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index(string $locale): View
+    public function index(Request $request, string $locale): View
     {
+        $search = trim((string) $request->string('q'));
+
         $trainings = Training::query()
             ->where('status', 'published')
             ->orderByDesc('published_at')
@@ -30,12 +33,16 @@ class HomeController extends Controller
             && $user->hasAnyRole(['Super Admin', 'Admin']);
         $canDeleteAnnouncements = $user
             && method_exists($user, 'hasRole')
-            && $user->hasRole('Super Admin');
+            && $user->hasAnyRole(['Super Admin', 'Admin']);
 
         $announcementsQuery = Announcement::query()
             ->where('locale', $locale)
             ->orderByDesc('created_at')
             ->take(5);
+
+        if ($search !== '') {
+            $announcementsQuery->where('message', 'like', '%' . $search . '%');
+        }
 
         if (!$canManageAnnouncements) {
             $announcementsQuery->where('is_active', true);
@@ -54,7 +61,9 @@ class HomeController extends Controller
             'announcements',
             'canManageAnnouncements',
             'canDeleteAnnouncements',
+            'user',
             'locale',
+            'search',
             'seoTitle',
             'metaDescription'
         ));

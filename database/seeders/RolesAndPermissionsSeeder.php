@@ -19,14 +19,32 @@ class RolesAndPermissionsSeeder extends Seeder
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
         $permissions = [
-            'manage users',
-            'manage categories',
-            'manage trainings',
-            'manage sessions',
-            'manage enrollments',
+            'view users',
+            'create users',
+            'edit users',
+            'delete users',
+            'view categories',
+            'create categories',
+            'edit categories',
+            'delete categories',
+            'view trainings',
+            'create trainings',
+            'edit trainings',
+            'delete trainings',
+            'view sessions',
+            'create sessions',
+            'edit sessions',
+            'delete sessions',
+            'view enrollments',
+            'create enrollments',
+            'edit enrollments',
+            'delete enrollments',
+            'view posts',
+            'create posts',
+            'edit posts',
+            'delete posts',
             'publish training',
             'view dashboard',
-            'manage blog',
             'view reports',
         ];
 
@@ -40,17 +58,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $participant = Role::firstOrCreate(['name' => 'Participant']);
 
         $superAdmin->syncPermissions($permissions);
-        $admin->syncPermissions([
-            'manage users',
-            'manage categories',
-            'manage trainings',
-            'manage sessions',
-            'manage enrollments',
-            'publish training',
-            'view dashboard',
-            'manage blog',
-            'view reports',
-        ]);
+        $admin->syncPermissions($permissions);
         $trainer->syncPermissions([
             'view dashboard',
         ]);
@@ -60,9 +68,14 @@ class RolesAndPermissionsSeeder extends Seeder
             ['email' => 'admin@example.com'],
             [
                 'name' => 'Super Admin',
+                'email_verified_at' => now(),
                 'password' => Hash::make('Password123!'),
             ]
         );
+
+        if (! $adminUser->email_verified_at) {
+            $adminUser->forceFill(['email_verified_at' => now()])->save();
+        }
 
         if (! $adminUser->hasRole('Super Admin')) {
             $adminUser->assignRole($superAdmin);

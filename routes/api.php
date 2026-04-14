@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
-
+ // ma kayrje3ch pages html, kayrje3 json comme login prifil 
 Route::post('/login', [AuthController::class, 'login']);
 
 Route::get('/trainings', [TrainingController::class, 'index']);

@@ -13,17 +13,41 @@ use Illuminate\View\View;
 
 class TrainingController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:view trainings')->only(['index']);
+        $this->middleware('permission:create trainings')->only(['create', 'store']);
+        $this->middleware('permission:edit trainings')->only(['edit', 'update']);
+        $this->middleware('permission:delete trainings')->only(['destroy']);
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index(): View
     {
+        $search = trim((string) request()->query('q', ''));
+
         $trainings = Training::query()
             ->with('category')
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($subQuery) use ($search) {
+                    $subQuery
+                        ->where('title_fr', 'like', '%' . $search . '%')
+                        ->orWhere('title_en', 'like', '%' . $search . '%')
+                        ->orWhere('level', 'like', '%' . $search . '%')
+                        ->orWhereHas('category', function ($categoryQuery) use ($search) {
+                            $categoryQuery
+                                ->where('name_fr', 'like', '%' . $search . '%')
+                                ->orWhere('name_en', 'like', '%' . $search . '%');
+                        });
+                });
+            })
             ->orderByDesc('created_at')
-            ->paginate(15);
+            ->paginate(15)
+            ->withQueryString();
 
-        return view('admin.trainings.index', compact('trainings'));
+        return view('admin.trainings.index', compact('trainings', 'search'));
     }
 
     /**

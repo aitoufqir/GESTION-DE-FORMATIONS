@@ -14,6 +14,14 @@ use Illuminate\View\View;
 
 class SessionController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:view sessions')->only(['index']);
+        $this->middleware('permission:create sessions')->only(['create', 'store']);
+        $this->middleware('permission:edit sessions')->only(['edit', 'update']);
+        $this->middleware('permission:delete sessions')->only(['destroy']);
+    }
+
     /**
      * Display a listing of the resource.
      */

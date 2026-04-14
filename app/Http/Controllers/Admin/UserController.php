@@ -13,6 +13,14 @@ use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:view users')->only(['index']);
+        $this->middleware('permission:create users')->only(['create', 'store']);
+        $this->middleware('permission:edit users')->only(['edit', 'update']);
+        $this->middleware('permission:delete users')->only(['destroy']);
+    }
+
     public function index(): View
     {
         $users = User::query()

@@ -38,7 +38,7 @@ Route::prefix('{locale}')
             return view('dashboard');
         })->middleware(['auth', 'verified'])->name('dashboard');
 
-        Route::middleware('auth')->group(function () {
+        Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
             Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
             Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -58,9 +58,6 @@ Route::prefix('{locale}')
         Route::middleware(['auth', 'verified', 'role:Super Admin|Admin'])->group(function () {
             Route::post('/announcements', [AnnouncementController::class, 'store'])->name('announcements.store');
             Route::put('/announcements/{announcement}', [AnnouncementController::class, 'update'])->name('announcements.update');
-        });
-
-        Route::middleware(['auth', 'verified', 'role:Super Admin'])->group(function () {
             Route::delete('/announcements/{announcement}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
         });
 

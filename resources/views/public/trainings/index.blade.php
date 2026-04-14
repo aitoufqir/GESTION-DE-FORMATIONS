@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight reveal-down">
+        <h2 class="font-semibold text-xl text-white leading-tight reveal-down">
             {{ $locale === 'fr' ? 'Formations' : 'Trainings' }}
         </h2>
     </x-slot>
 
-    <div class="py-8">
+    <div class="py-8 pro-surface">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-8">
             <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-700 text-white p-8 hero-glow reveal-up">
                 <div class="absolute inset-0 bg-grid opacity-40"></div>
@@ -31,10 +31,34 @@
                 </div>
             </section>
 
+            <section class="luxe-card rounded-2xl p-5 reveal-up">
+                <form method="GET" action="{{ route('public.trainings.index', ['locale' => $locale]) }}" class="flex flex-col gap-3 md:flex-row">
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ $search }}"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-slate-100 placeholder:text-slate-400 focus:border-cyan-300 focus:outline-none"
+                        placeholder="{{ $locale === 'fr' ? 'Rechercher une formation, niveau ou mot-clé...' : 'Search a training, level, or keyword...' }}"
+                    >
+                    <div class="flex gap-3">
+                        <button type="submit" class="rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300">
+                            {{ $locale === 'fr' ? 'Rechercher' : 'Search' }}
+                        </button>
+                        @if ($search !== '')
+                            <a href="{{ route('public.trainings.index', ['locale' => $locale]) }}" class="rounded-xl border border-slate-600 px-5 py-3 font-semibold text-slate-100 transition hover:border-slate-400">
+                                {{ $locale === 'fr' ? 'Réinitialiser' : 'Reset' }}
+                            </a>
+                        @endif
+                    </div>
+                </form>
+            </section>
+
             @if ($trainings->count() === 0)
-                <div class="bg-white rounded-xl p-8 shadow text-center reveal-up">
-                    <p class="text-gray-600">
-                        {{ $locale === 'fr' ? 'Aucune formation publiée pour le moment.' : 'No trainings published yet.' }}
+                <div class="luxe-card rounded-xl p-8 text-center reveal-up">
+                    <p class="text-slate-300">
+                        {{ $search !== ''
+                            ? ($locale === 'fr' ? 'Aucune formation ne correspond à votre recherche.' : 'No trainings match your search.')
+                            : ($locale === 'fr' ? 'Aucune formation publiée pour le moment.' : 'No trainings published yet.') }}
                     </p>
                     <a class="inline-block mt-4 px-4 py-2 bg-slate-900 text-white rounded btn-glow hover-lift" href="{{ route('contact.show', ['locale' => $locale]) }}">
                         {{ $locale === 'fr' ? 'Nous contacter' : 'Contact us' }}
@@ -51,17 +75,17 @@
                                 default => 'reveal-delay-4',
                             };
                         @endphp
-                        <a class="block p-5 bg-white shadow rounded-xl reveal-up card-float {{ $delayClass }}" href="{{ route('public.trainings.show', ['locale' => $locale, 'slug' => $locale === 'fr' ? $training->slug_fr : $training->slug_en]) }}">
-                            <div class="text-xs uppercase tracking-widest text-slate-500 mb-2">
+                        <a class="block p-5 luxe-card rounded-xl reveal-up card-float {{ $delayClass }}" href="{{ route('public.trainings.show', ['locale' => $locale, 'slug' => $locale === 'fr' ? $training->slug_fr : $training->slug_en]) }}">
+                            <div class="text-xs uppercase tracking-widest text-rose-200 mb-2">
                                 {{ $training->level }}
                             </div>
-                            <h3 class="font-semibold text-lg mb-2">
+                            <h3 class="font-semibold text-lg mb-2 text-white">
                                 {{ $locale === 'fr' ? $training->title_fr : $training->title_en }}
                             </h3>
-                            <p class="text-sm text-gray-600 mb-4">
+                            <p class="text-sm text-slate-300 mb-4">
                                 {{ $locale === 'fr' ? $training->short_description_fr : $training->short_description_en }}
                             </p>
-                            <div class="flex items-center justify-between text-sm text-slate-600">
+                            <div class="flex items-center justify-between text-sm text-rose-100">
                                 <span>{{ format_price($training->price) }}</span>
                                 <span>{{ $training->duration_hours }}h</span>
                             </div>

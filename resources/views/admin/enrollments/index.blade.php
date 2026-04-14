@@ -1,10 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            <h2 class="font-semibold text-xl text-white leading-tight">
                 Inscriptions
             </h2>
-            <a href="{{ route('admin.enrollments.create', ['locale' => app()->getLocale()]) }}" class="px-4 py-2 bg-indigo-600 text-white rounded">
+            <a href="{{ route('admin.enrollments.create', ['locale' => app()->getLocale()]) }}" class="rounded-xl px-5 py-3 font-semibold action-add">
                 Ajouter
             </a>
         </div>
@@ -13,13 +13,13 @@
     <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             @if (session('status'))
-                <div class="mb-4 p-3 bg-green-100 text-green-800 rounded">
+                <div class="mb-4 rounded-xl border border-emerald-300/20 bg-emerald-500/10 p-3 text-emerald-200">
                     {{ session('status') }}
                 </div>
             @endif
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 overflow-x-auto">
+            <div class="overflow-hidden border border-rose-300/20 bg-slate-900/80 shadow-xl sm:rounded-2xl">
+                <div class="p-6 text-slate-100 overflow-x-auto">
                     <table class="min-w-full text-sm">
                         <thead>
                             <tr class="text-left border-b">
@@ -40,13 +40,13 @@
                                     <td>{{ $enrollment->session?->start_date?->format('Y-m-d') }}</td>
                                     <td>{!! status_badge($enrollment->status->value) !!}</td>
                                     <td class="text-right space-x-2">
-                                        <a class="text-indigo-600" href="{{ route('admin.enrollments.edit', ['locale' => app()->getLocale(), 'enrollment' => $enrollment]) }}">
+                                        <a class="move-x inline-block rounded-lg px-3 py-2 text-sm font-semibold action-edit" href="{{ route('admin.enrollments.edit', ['locale' => app()->getLocale(), 'enrollment' => $enrollment]) }}">
                                             Modifier
                                         </a>
                                         <form class="inline" method="POST" action="{{ route('admin.enrollments.destroy', ['locale' => app()->getLocale(), 'enrollment' => $enrollment]) }}" onsubmit="return confirm('Supprimer cette inscription ?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="text-red-600" type="submit">Supprimer</button>
+                                            <button class="rounded-lg px-3 py-2 text-sm font-semibold action-delete" type="submit">Supprimer</button>
                                         </form>
                                     </td>
                                 </tr>

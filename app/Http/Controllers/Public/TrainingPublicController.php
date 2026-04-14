@@ -4,23 +4,37 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\Training;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class TrainingPublicController extends Controller
 {
-    public function index(string $locale): View
+    public function index(Request $request, string $locale): View
     {
+        $search = trim((string) $request->string('q'));
+
         $trainings = Training::query()
             ->where('status', 'published')
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($subQuery) use ($search) {
+                    $subQuery
+                        ->where('title_fr', 'like', '%' . $search . '%')
+                        ->orWhere('title_en', 'like', '%' . $search . '%')
+                        ->orWhere('short_description_fr', 'like', '%' . $search . '%')
+                        ->orWhere('short_description_en', 'like', '%' . $search . '%')
+                        ->orWhere('level', 'like', '%' . $search . '%');
+                });
+            })
             ->orderByDesc('published_at')
-            ->paginate(9);
+            ->paginate(9)
+            ->withQueryString();
 
         $seoTitle = $locale === 'fr' ? 'Formations' : 'Trainings';
         $metaDescription = $locale === 'fr'
             ? 'Découvrez nos formations publiées.'
             : 'Discover our published trainings.';
 
-        return view('public.trainings.index', compact('trainings', 'locale', 'seoTitle', 'metaDescription'));
+        return view('public.trainings.index', compact('trainings', 'locale', 'search', 'seoTitle', 'metaDescription'));
     }
 
     public function show(string $locale, string $slug): View
